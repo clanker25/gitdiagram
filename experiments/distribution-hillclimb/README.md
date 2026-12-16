@@ -1,0 +1,88 @@
+# Distribution hillclimb
+
+Test one change per search surface against a control. Keep what wins.
+
+## Where visitors come from (2026-12-04)
+
+- PostHog, sessions by first page, last 14 days (Ancaster excluded): 44k land
+  straight on a repo page with no referrer (the github.com → gitdiagram.com
+  address swap), 6.5k on the homepage with no referrer, 11k from Google
+  (bing, brave, yahoo, baidu, yandex about 1k each), github.com 1k,
+  chatgpt.com 0.9k, README badges about 230.
+- Weekly people: about 45k in mid-September, 22–26k in late November.
+- Searches for the brand ("gitdiagram" and misspellings) on Google: 1,886
+  clicks the week of 2026-09-28, 519 the week of 2026-11-23. Awareness is
+  fading; non-brand search is what grew.
+- Google, 2026-11-26..12-02: 330k impressions, 3.7k clicks. By query: bare
+  project names ("obamify", "wix3", "saimo tv") 274k impressions at 0.67%;
+  "<name> github" 32k at 1.1%; anything with architecture/diagram/how it works
+  6k at 3.3%; brand 2.5k at 42%. Repo pages sit around position 6 (desktop)
+  and 10 (mobile).
+
+So the largest lever a hidden change can reach is the click-through rate on
+bare-name searches.
+
+## Rounds
+
+### t1-what-is: repo page titles (started 2026-12-04)
+
+- Control: `Obamify architecture diagram: how spu7nix/obamify works`.
+- Variant: `What is obamify? How spu7nix/obamify works (diagram)`, for people
+  who search a project's name to find out what it is.
+- From 2026-12-10 both arms spell names as GitHub does ("microsoft/TypeScript")
+  and a title never opens in lowercase. Casing only, the same in both arms:
+  no page changed arm and no wording changed.
+- Half the pages each, by a stable hash (`TITLE_TEST`,
+  `src/features/seo/repository-page.ts`). OG and JSON-LD titles follow.
+- Score: `bun experiments/distribution-hillclimb/title-test-report.ts` on
+  ahmed-vps. Use finalized days. Read it after about 10 days (Google has to
+  re-crawl the pages first). Apply decisions only outside the 500 pages
+  reserved for t2. From Dec 11 the report excludes all 500 from both periods
+  and adds clicks and impressions across spellings of each URL.
+- Still open. The old ±4% chance range was invalid: changing the prefix of
+  an FNV hash and taking its last bit only repeated or flipped the same
+  split. The live t1 groups stay fixed; every other draw mixes the hash.
+- Dec 14 readout (Nov 27–Dec 3 against Dec 7–12, t2's 500 pages out of both):
+  199 matched pages (93 control, 106 variant). Variant −15.8% against
+  control, chance range −19.7% to +23.0%: no clear difference, leaning
+  toward the control. Totals mean nothing here: one new page
+  (aaffffffffff123-lang/block-puzzle, control, 2,413 clicks) is most of the
+  control's clicks. Left running; next readout Dec 21.
+
+### t2-project-titles (launched Dec 11, 2026)
+
+Does explaining a specific feature in the title earn more clicks? For example,
+“How Obamify Turns One Image Into Another”.
+
+- The 500 public repos with the most Google Web impressions Dec 3–9,
+  grouped by their t1 title style and paired by adjacent traffic rank.
+  Within each pair a coin flip selected one custom title, written from
+  the public explanation. For reproducibility the first byte of SHA-256 of
+  `t2:0:<higher-ranked zero-based rank>` picks the first page if odd.
+- Keep the 250 pairs in `src/features/seo/project-titles.json` fixed. The
+  controls keep their t1 titles even if other pages change. The custom titles
+  also appear in social previews and article headlines.
+- Run `bun experiments/distribution-hillclimb/project-title-report.ts`
+  after Dec 12–Jan 1 inclusive is final. Use `--baseline` for Dec 3–9 alone.
+  Compare the change in click rate in percentage points within each pair.
+  Weight pairs equally. Count zero clicks. Report missing pages separately
+  and score complete pairs. The totals alone can be skewed by one hot repo.
+- Check the 95% interval, two-sided paired randomization test (p < 0.05),
+  missing pages, recrawls and total clicks before expanding. If the evidence
+  is unclear, say so. Only a clear win warrants generating titles for new
+  diagrams.
+
+### i1-diagram-png (Google Images, Dec 11, 2026)
+
+- The sitemap names the existing diagram PNG for 493 of the 1,000 public
+  graphs in the Nov 9 most-starred list. The other 507 keep plain entries.
+  No change to page titles, previews or HTML. Only listed pages qualify.
+- Run `bun experiments/distribution-hillclimb/image-test-report.ts START END`
+  with inclusive dates (YYYY-MM-DD). Keep the list fixed during the test.
+- Baseline Nov 12 to Dec 9, 28 days. Google Images showed 24 of the 493
+  test pages (616 impressions) and 12 of the 507 controls (528). Neither
+  group got a click. Across the site there were 9 clicks.
+- Compare the change in share of pages shown from baseline for each group
+  after four full weeks. The groups started at different levels. Check
+  clicks separately before expanding. More impressions alone do not
+  establish a traffic gain.

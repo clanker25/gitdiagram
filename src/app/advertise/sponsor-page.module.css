@@ -1,0 +1,1250 @@
+/* /advertise in E6: one lit slab, like the home page. The hero up top, the
+   live audience figures as raised tiles in milled pockets, the placements as
+   cards with a picture of each, the two plans as raised price cards. Every
+   figure and price comes from sponsor-content.ts. */
+
+.page {
+  padding: 4px 24px 32px;
+}
+
+.slab {
+  padding: 64px 64px 88px;
+  --e6-glow-x: 50%;
+}
+
+.slab > section {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.page section[id] {
+  scroll-margin-top: 24px;
+}
+
+.page :is(a, button):focus-visible {
+  outline: 2px solid var(--e6-inlay);
+  outline-offset: 3px;
+}
+
+/* ───── hero ───── */
+
+.hero {
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 76px;
+  line-height: 0.98;
+}
+
+/* Two lines, each kept whole: "Bring developers / to your product." */
+.hero h1 > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero h1 > span + span {
+  color: var(--e6-accent);
+}
+
+.introduction {
+  max-width: 580px;
+  margin: 22px auto 0;
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -0.004em;
+  color: var(--e6-ink-2);
+  text-wrap: pretty;
+}
+
+.introduction strong {
+  font-weight: 640;
+  color: var(--e6-ink);
+}
+
+/* The headline figure: the live 30-day reach, set as a number, not a
+   phrase. Tabular figures, so a new count never shifts the line. */
+.heroStat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 30px 0 0;
+}
+
+.heroStatValue {
+  font-size: 76px;
+  font-weight: 680;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-variation-settings: "wdth" 112;
+  color: var(--e6-ink);
+  text-shadow: 0 1px 0 var(--e6-lip);
+}
+
+.heroStatLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0 4px 18px;
+  border-left: 1px solid rgba(var(--e6-shade), 0.14);
+  box-shadow: inset 1px 0 0 var(--e6-lip-soft);
+  text-align: left;
+  font-size: 19px;
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--e6-ink);
+}
+
+:global(.dark) .heroStatLabel {
+  border-left-color: rgba(0, 0, 0, 0.5);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.heroStatWindow {
+  font-family: var(--e6-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--e6-muted);
+}
+
+/* The offer and the next opening, side by side: two pills milled into the
+   slab. The price links down to the two packages. */
+.offerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.offerSummary,
+.availability {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--e6-ink-2);
+  background: var(--e6-pocket);
+  box-shadow:
+    inset 0 1.5px 3px rgba(var(--e6-shade), calc(0.14 * var(--e6-shade-a))),
+    inset 0 0 0 1px rgba(var(--e6-shade), 0.06),
+    0 1px 0 var(--e6-lip);
+}
+
+.offerSummary > span,
+.availability > span {
+  white-space: nowrap;
+}
+
+.offerSummary strong {
+  font-weight: 650;
+  color: var(--e6-ink);
+}
+
+/* "Compare packages": down to the two plans, after an engraved divider. */
+.compareLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(var(--e6-shade), 0.14);
+  box-shadow: inset 1px 0 0 var(--e6-lip-soft);
+  font-weight: 550;
+  color: var(--e6-accent);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+:global(.dark) .compareLink {
+  border-left-color: rgba(0, 0, 0, 0.5);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.compareLink svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 200ms var(--ease-out);
+}
+
+.availability {
+  padding-left: 14px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--e6-ink);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 22px;
+  margin-top: 26px;
+}
+
+.heroActions > .contactActions {
+  justify-content: center;
+}
+
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contactPrimary,
+.contactCopy {
+  min-height: 52px;
+  padding: 0 22px;
+  font-size: 15.5px;
+}
+
+.contactPrimary svg,
+.contactCopy svg {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+}
+
+/* The address on its key, set in mono; "Copied" takes its place without
+   changing the key's width. */
+.contactCopyText {
+  display: inline-grid;
+}
+
+.contactCopyText > span {
+  grid-area: 1 / 1;
+  text-align: center;
+  font-family: var(--e6-mono);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.contactCopyText > span[data-on] {
+  opacity: 1;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  border-radius: 6px;
+  font-size: 14.5px;
+  font-weight: 550;
+  color: var(--e6-ink-2);
+  transition: color 150ms ease;
+}
+
+.textLink svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 200ms var(--ease-out);
+}
+
+/* Past advertisers: logos set into one milled strip. */
+.advertisers {
+  margin-top: 52px;
+}
+
+.advertisers > p {
+  margin: 0 0 16px;
+}
+
+.advertisers > ul {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 20px;
+  background: var(--e6-pocket);
+  box-shadow:
+    inset 0.5px 2px 3px rgba(var(--e6-shade), calc(0.1 * var(--e6-shade-a))),
+    inset 1px 8px 14px -6px
+      rgba(var(--e6-shade), calc(0.12 * var(--e6-shade-a))),
+    inset 0 0 0 1px rgba(var(--e6-shade), 0.06),
+    0 1px 0 var(--e6-lip);
+}
+
+.advertisers li + li {
+  border-left: 1px solid rgba(var(--e6-shade), 0.08);
+  box-shadow: inset 1px 0 0 var(--e6-lip-soft);
+}
+
+:global(.dark) .advertisers li + li {
+  border-left-color: rgba(0, 0, 0, 0.45);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.03);
+}
+
+.advertisers a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  padding: 0 18px;
+  border-radius: 14px;
+}
+
+.advertisers img {
+  width: var(--w);
+  max-width: 100%;
+  height: auto;
+  transition:
+    opacity 150ms ease,
+    transform 200ms var(--ease-out);
+}
+
+.advertiserLogoDark {
+  display: none;
+}
+
+:global(.dark) .advertiserLogoLight {
+  display: none;
+}
+
+/* A white monochrome mark, drawn in the page's ink on a light page. */
+.advertiserLogoMono {
+  filter: invert(1);
+}
+
+:global(.dark) .advertiserLogoMono {
+  filter: none;
+}
+
+:global(.dark) .advertiserLogoDark {
+  display: block;
+}
+
+/* ───── sections ───── */
+
+.audience,
+.placementsSection,
+.detailSection,
+.offer {
+  margin-top: 72px;
+  padding-top: 64px;
+  border-top: 1px solid rgba(var(--e6-shade), 0.11);
+  box-shadow: inset 0 1px 0 var(--e6-lip);
+}
+
+:global(.dark) :is(.audience, .placementsSection, .detailSection, .offer) {
+  border-top-color: rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.page h2 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 640;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 108;
+  color: var(--e6-ink);
+  text-shadow: 0 1px 0 var(--e6-lip);
+}
+
+/* ───── audience ───── */
+
+.audienceColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.metricGroup {
+  padding: 18px 18px 18px;
+  border-radius: 22px;
+  background: var(--e6-pocket);
+  box-shadow:
+    inset 0.5px 2px 3px rgba(var(--e6-shade), calc(0.1 * var(--e6-shade-a))),
+    inset 1px 8px 14px -6px
+      rgba(var(--e6-shade), calc(0.12 * var(--e6-shade-a))),
+    inset 0 0 0 1px rgba(var(--e6-shade), 0.06),
+    0 1px 0 var(--e6-lip);
+}
+
+.metricGroup > h3 {
+  margin: 2px 4px 14px;
+  font-weight: 400;
+}
+
+.metrics {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.metrics > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label value"
+    "detail value";
+  align-items: center;
+  gap: 2px 16px;
+  padding: 14px 18px 15px;
+}
+
+.metrics dt {
+  grid-area: label;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--e6-ink);
+}
+
+.metricValue {
+  grid-area: value;
+  margin: 0;
+  font-size: 42px;
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-variation-settings: "wdth" 110;
+  color: var(--e6-ink);
+}
+
+.metricDetail {
+  grid-area: detail;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--e6-muted);
+}
+
+.statsError {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 30px 0 0;
+  padding: 18px 22px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--e6-ink-2);
+  background: var(--e6-pocket);
+  box-shadow:
+    inset 0.5px 2px 3px rgba(var(--e6-shade), calc(0.1 * var(--e6-shade-a))),
+    inset 0 0 0 1px rgba(var(--e6-shade), 0.06),
+    0 1px 0 var(--e6-lip);
+}
+
+/* Every footnote on the page: the same quiet sans, left-aligned. */
+.note {
+  display: grid;
+  gap: 6px;
+  max-width: 760px;
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--e6-muted);
+  text-wrap: pretty;
+}
+
+.note p {
+  margin: 0;
+}
+
+.note time {
+  font-family: var(--e6-mono);
+  font-size: 11.5px;
+  color: var(--e6-ink-2);
+}
+
+/* ───── placements, who it's for ───── */
+
+/* Placements: a full-width head (title and a line of context), then the
+   four cards two by two across the whole column. */
+.sectionHead {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  /* The intro starts level with the heading's first line. */
+  align-items: start;
+  gap: 48px;
+  margin-bottom: 30px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.sectionHead > .sectionIntro {
+  max-width: 620px;
+  margin: 0;
+}
+
+.detailSection {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 48px;
+}
+
+.sectionIntro {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--e6-ink-2);
+}
+
+.placements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.placements > article {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 18px;
+}
+
+.placementHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 16px;
+}
+
+.placementHeading h3 {
+  margin: 0;
+  padding-top: 4px;
+  font-size: 18px;
+  font-weight: 640;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-variation-settings: "wdth" 104;
+  color: var(--e6-ink);
+}
+
+/* The placement's own 30-day count, a figure at the card's top right. */
+.placementFigure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  margin: 0;
+  text-align: right;
+}
+
+.placementValue {
+  font-size: 34px;
+  font-weight: 660;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-variation-settings: "wdth" 110;
+  color: var(--e6-ink);
+}
+
+.placementLabel {
+  font-family: var(--e6-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--e6-muted);
+}
+
+.placements article > p {
+  flex: 1;
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--e6-ink-2);
+}
+
+/* Who it's for: a plain list, engraved between rows, a lit dot for a
+   marker. Nothing here is pressable, so nothing is raised. */
+.fitList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fitList > li {
+  position: relative;
+  padding: 15px 0 16px 22px;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--e6-ink);
+  border-bottom: 1px solid rgba(var(--e6-shade), 0.1);
+  box-shadow: 0 1px 0 var(--e6-lip-soft);
+}
+
+.fitList > li::before {
+  content: "";
+  position: absolute;
+  top: calc(15px + 0.72em - 3px);
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--e6-key);
+  box-shadow:
+    0 0 0 1px rgba(var(--e6-key-shade), 0.25),
+    0 0 6px 0 color-mix(in srgb, var(--e6-led-on) 45%, transparent);
+}
+
+.fitList > li:nth-child(-n + 2) {
+  border-top: 1px solid rgba(var(--e6-shade), 0.1);
+}
+
+:global(.dark) .fitList > li {
+  border-color: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+/* ───── the offer ───── */
+
+/* The last booking, in a pill milled into the slab: LED, words, logo. */
+.bookingNote {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 24px;
+  padding: 8px 18px 8px 14px;
+  border-radius: 999px;
+  font-family: var(--e6-mono);
+  font-size: 11.5px;
+  color: var(--e6-muted);
+  background: var(--e6-pocket);
+  box-shadow:
+    inset 0 1.5px 3px rgba(var(--e6-shade), calc(0.14 * var(--e6-shade-a))),
+    inset 0 0 0 1px rgba(var(--e6-shade), 0.06),
+    0 1px 0 var(--e6-lip);
+}
+
+.bookingNote img {
+  width: 96px;
+  height: auto;
+}
+
+.bookingLogoDark {
+  display: none;
+}
+
+:global(.dark) .bookingLogoLight {
+  display: none;
+}
+
+:global(.dark) .bookingLogoDark {
+  display: block;
+}
+
+.offerHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.offerDescription {
+  max-width: 560px;
+  margin: 16px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--e6-ink-2);
+}
+
+.planList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 32px 0 0;
+}
+
+.planList > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 24px;
+  border-radius: 20px;
+}
+
+.planList dt {
+  font-size: 17px;
+  font-weight: 640;
+  letter-spacing: -0.012em;
+  font-variation-settings: "wdth" 104;
+  color: var(--e6-ink);
+}
+
+.planPrice {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 14px 0 0;
+  font-size: 56px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: "wdth" 108;
+  color: var(--e6-ink);
+}
+
+.planPrice span {
+  font-family: var(--e6-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: var(--e6-muted);
+}
+
+.planDescription {
+  margin: 16px 0 0;
+  padding-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--e6-ink-2);
+  border-top: 1px solid rgba(var(--e6-shade), 0.09);
+  box-shadow: inset 0 1px 0 var(--e6-lip-soft);
+}
+
+:global(.dark) .planDescription {
+  border-top-color: rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+/* The exclusive plan carries a purple rim and a lit edge. */
+.planExclusive {
+  box-shadow:
+    inset 0 1px 0 var(--e6-lip),
+    0 0 0 1.5px color-mix(in srgb, var(--e6-inlay) 55%, transparent),
+    0 2.5px 0 0 color-mix(in srgb, var(--e6-tile-bot), rgb(var(--e6-shade)) 13%),
+    0 2.5px 0 1.5px color-mix(in srgb, var(--e6-inlay) 55%, transparent),
+    0 4px 3px rgba(var(--e6-shade), calc(0.1 * var(--e6-shade-a))),
+    0 16px 30px -10px rgba(var(--e6-key-shade), 0.3) !important;
+}
+
+/* The terms under the plans: one engraved line of short facts. */
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 22px 0 0;
+  padding: 0 4px;
+  list-style: none;
+  font-family: var(--e6-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--e6-ink-2);
+}
+
+.terms > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.terms > li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--e6-muted);
+}
+
+/* The keys under the plans, on the plans' own two columns: the keys under
+   the first, what happens next under the second. */
+.offerActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 14px 18px;
+  margin-top: 26px;
+}
+
+.nextStep {
+  max-width: 360px;
+  margin: 0;
+  padding-left: 26px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--e6-ink-2);
+  text-wrap: pretty;
+}
+
+/* The phone's bar: hidden off the bottom edge until the keys scroll away. */
+.stickyBar {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .compareLink:hover {
+    color: var(--e6-ink);
+  }
+
+  .compareLink:hover svg {
+    transform: translateY(2px);
+  }
+
+  .textLink:hover {
+    color: var(--e6-ink);
+  }
+
+  .textLink:hover svg {
+    transform: translateY(2px);
+  }
+
+  .advertisers a:hover img {
+    transform: translateY(-1px);
+  }
+}
+
+/* ───── smaller screens ───── */
+
+@media (max-width: 1080px) {
+  .slab {
+    padding: 64px 40px 72px;
+  }
+
+  .hero h1 {
+    font-size: 64px;
+  }
+
+  .detailSection,
+  .sectionHead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .sectionHead {
+    gap: 14px;
+  }
+
+  .metricValue {
+    font-size: 36px;
+  }
+
+  .heroStatValue {
+    font-size: 66px;
+  }
+}
+
+@media (max-width: 860px) {
+  .audienceColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .advertisers > ul {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .advertisers li + li,
+  :global(.dark) .advertisers li + li {
+    border-left: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 2px 10px 16px;
+  }
+
+  .slab {
+    padding: 38px 20px 40px;
+    border-radius: 26px;
+  }
+
+  .hero {
+    text-align: left;
+  }
+
+  /* As large as fits "Bring developers" on one line, up to 44px. */
+  .hero h1 {
+    font-size: min(44px, calc((100vw - 60px) * 0.122));
+    line-height: 1;
+  }
+
+  .introduction {
+    margin: 18px 0 0;
+    font-size: 16.5px;
+  }
+
+  .offerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .offerSummary,
+  .availability {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-width: 100%;
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+
+  .availability {
+    padding-left: 13px;
+  }
+
+  .offerCurrency {
+    display: none;
+  }
+
+  .compareLink {
+    padding-left: 10px;
+  }
+
+  .heroActions {
+    justify-content: flex-start;
+    margin-top: 22px;
+  }
+
+  .heroActions > .contactActions {
+    justify-content: flex-start;
+  }
+
+  .contactActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 10px;
+  }
+
+  .contactPrimary,
+  .contactCopy {
+    min-width: 0;
+    min-height: 50px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  /* Under the two keys, centred on them: a quiet way down the page. */
+  .heroActions > .textLink {
+    justify-content: center;
+    width: 100%;
+    margin-top: -4px;
+  }
+
+  .advertisers {
+    margin-top: 44px;
+  }
+
+  /* Keep a partial last row centred. */
+  .advertisers > ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px 4px;
+    border-radius: 18px;
+  }
+
+  .advertisers li {
+    flex: 0 0 33.333%;
+    min-width: 0;
+  }
+
+  .advertisers a {
+    height: 64px;
+    padding: 0 8px;
+  }
+
+  .advertisers img {
+    width: calc(var(--w) * 0.66);
+  }
+
+  .audience,
+  .placementsSection,
+  .detailSection,
+  .offer {
+    margin-top: 44px;
+    padding-top: 38px;
+  }
+
+  .page h2 {
+    font-size: 31px;
+  }
+
+  .audienceColumns {
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .metricGroup {
+    margin-inline: -6px;
+    padding: 14px 12px 12px;
+    border-radius: 20px;
+  }
+
+  .metrics > div {
+    padding: 13px 15px 14px;
+  }
+
+  .metricValue {
+    font-size: 30px;
+  }
+
+  /* The figure on its own line, what it counts under it. */
+  .heroStat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .heroStatValue {
+    font-size: min(64px, calc((100vw - 60px) * 0.19));
+  }
+
+  .heroStatLabel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    font-size: 16px;
+  }
+
+  :global(.dark) .heroStatLabel {
+    box-shadow: none;
+  }
+
+  .heroStatWindow {
+    font-size: 10.5px;
+  }
+
+  .placementValue {
+    font-size: 30px;
+  }
+
+  .metrics dt {
+    font-size: 14.5px;
+  }
+
+  .metricDetail {
+    font-size: 12px;
+  }
+
+  .placements,
+  .fitList,
+  .planList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fitList > li:nth-child(2) {
+    border-top: 0;
+  }
+
+  .placements > article {
+    padding: 18px 16px 16px;
+  }
+
+  .fitList > li {
+    min-height: 56px;
+  }
+
+  .offerDescription {
+    font-size: 15.5px;
+  }
+
+  /* One line on a phone too: smaller type and logo, never wrapping. */
+  .bookingNote {
+    flex-wrap: nowrap;
+    gap: 8px;
+    max-width: 100%;
+    padding: 8px 14px 8px 12px;
+    font-size: 10.5px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .bookingNote img {
+    flex-shrink: 0;
+    width: 74px;
+  }
+
+  .stickyBar {
+    position: fixed;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 10px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    /* The key sits as far in from the bar's edge as the price does. */
+    padding: 10px 10px 10px 16px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, var(--e6-tile-top), var(--e6-tile-bot));
+    box-shadow:
+      inset 0 1px 0 var(--e6-lip),
+      0 0 0 1px var(--e6-edge),
+      0 2.5px 0 0
+        color-mix(in srgb, var(--e6-tile-bot), rgb(var(--e6-shade)) 13%),
+      0 2.5px 0 1px var(--e6-edge),
+      0 18px 36px -12px rgba(var(--e6-shade), calc(0.35 * var(--e6-shade-a)));
+    opacity: 0;
+    transform: translateY(calc(100% + 24px));
+    visibility: hidden;
+    transition:
+      transform 260ms cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 200ms ease,
+      visibility 0s linear 260ms;
+  }
+
+  .stickyBar[data-shown] {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition:
+      transform 300ms cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 200ms ease;
+  }
+
+  .stickyBar > p {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    color: var(--e6-ink-2);
+  }
+
+  .stickyBar strong {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--e6-ink);
+  }
+
+  .stickyBar > p > span {
+    font-family: var(--e6-mono);
+    font-size: 11px;
+    color: var(--e6-muted);
+  }
+
+  .stickyKey {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+
+  .stickyKey svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Room under the booking keys so the page's end never hides behind it. */
+  .page {
+    padding-bottom: 24px;
+  }
+
+  .planList > div {
+    padding: 22px 20px 20px;
+  }
+
+  .planPrice {
+    font-size: 46px;
+  }
+
+  .terms {
+    flex-direction: column;
+    margin-top: 20px;
+  }
+
+  .offerActions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .nextStep {
+    max-width: none;
+    padding-left: 2px;
+  }
+}
+
+@media (width < 640px) {
+  .advertisers img {
+    width: calc(var(--w) * 0.92);
+  }
+}
+
+@media (width < 520px) {
+  .advertisers > ul {
+    padding: 10px 8px;
+  }
+
+  /* Leave more room for the wider wordmarks on the right. */
+  .advertisers li {
+    flex-basis: 54%;
+  }
+
+  .advertisers li:nth-child(odd):not(:last-child) {
+    flex-basis: 46%;
+  }
+
+  .advertisers a {
+    height: 56px;
+  }
+}
+
+/* The smallest phones: the booking pill still fits on one line. */
+@media (max-width: 400px) {
+  .bookingNote {
+    gap: 6px;
+    padding: 8px 12px 8px 11px;
+    font-size: 10px;
+  }
+
+  .bookingNote img {
+    width: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textLink svg,
+  .compareLink svg,
+  .advertisers img {
+    transition: none;
+  }
+
+  .stickyBar,
+  .stickyBar[data-shown] {
+    transform: none;
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 150ms;
+  }
+
+  .textLink:hover svg,
+  .advertisers a:hover img {
+    transform: none;
+  }
+}
